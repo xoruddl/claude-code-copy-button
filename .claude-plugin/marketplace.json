@@ -1,0 +1,6 @@
+{
+  "name": "claude-code-copy-button",
+  "description": "Copy-to-clipboard buttons for Claude Code replies and code blocks",
+  "owner": { "name": "xoruddl" },
+  "plugins": [{ "name": "copy-button", "source": "./" }]
+}

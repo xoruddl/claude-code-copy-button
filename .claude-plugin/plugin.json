@@ -1,0 +1,17 @@
+{
+  "name": "copy-button",
+  "version": "0.1.0",
+  "description": "Adds a copy-to-clipboard button under every assistant reply and code block in Claude Code",
+  "author": { "name": "xoruddl" },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Button language",
+      "description": "Language of the button labels",
+      "default": "en",
+      "options": ["en", "ko"]
+    }
+  }
+}
