@@ -38,6 +38,12 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt
 box, then Plugins, Add marketplace with `xoruddl/claude-code-copy-button`, then
 Add plugin.
 
+The install prints a warning that a hook "may approve or rewrite every tool
+call". Claude Code shows it because it cannot check a hook written as code.
+This mod has no hook on tool calls: it only draws the buttons and lines and
+copies to your clipboard, and all of it is in
+[`hooks/register.tsx`](hooks/register.tsx).
+
 ## Options
 
 | Option     | Values     | Default | What it does                    |
