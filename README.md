@@ -14,8 +14,8 @@ selecting it by hand or typing `/copy`.
 
 - **Reply button** copies that reply block as its original markdown.
 - **Code button** copies only the code inside the block.
-- The button you pressed turns into `✓ Copied`, so you can see what is on the
-  clipboard.
+- The button you pressed turns into `✓ Copied` for two seconds, so every
+  press, including a repeated one, visibly confirms the copy.
 
 This mod works with **Claude Code only**. It is built on Claude Code's hooks
 module API and does not run in other agents such as Codex.

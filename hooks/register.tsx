@@ -1,8 +1,10 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, UiPressArgument } from 'claude-code'
 
-// The requestId of the row copied last: only its button reads "Copied".
+// The row copied last: only its button reads "Copied", and only for a moment,
+// so pressing it again shows the label change again.
 const copied = atom({ plugin: 'copy-button', key: 'copied' } as const, null)
+const COPIED_MS = 2000
 
 const LABELS = {
   en: { reply: '⧉ Copy', code: '⧉ Copy code', done: '✓ Copied', failed: 'Could not copy' },
@@ -15,7 +17,12 @@ const copy =
     const { isCopied } = await $.ui.copy({ text, surface: press.surface })
 
     if (isCopied) {
-      await update($, copied, () => id)
+      const at = await $.clock.now()
+      await update($, copied, () => ({ id, at }))
+      // A later press sets its own `at`, so this timer leaves that one alone.
+      $.clock.after(COPIED_MS, () => {
+        void update($, copied, now => (now?.at === at ? null : now))
+      })
     } else {
       $.ui.toast(failed)
     }
@@ -38,7 +45,7 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Button } = $.ui.resolve(e)
-    const isDone = (await read($, copied)) === e.requestId
+    const isDone = (await read($, copied))?.id === e.requestId
 
     return (
       <Box flexDirection="column">
@@ -64,7 +71,7 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Button } = $.ui.resolve(e)
-    const isDone = (await read($, copied)) === e.requestId
+    const isDone = (await read($, copied))?.id === e.requestId
 
     return (
       <Box flexDirection="column">
