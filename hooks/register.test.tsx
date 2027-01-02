@@ -65,6 +65,25 @@ test('the button under a closed code block copies the code alone', async ($, on)
   await ui.unmount()
 })
 
+test('a closed code block is marked off by a line that names its language', async ($, on) => {
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>engine</Text>
+  })
+
+  const ui = await $.ui.mount({
+    ...SITE,
+    component: 'CodeBlock',
+    requestId: 'c3',
+    props: { language: 'sh', source: 'ls -la', isClosed: true },
+  })
+
+  expect((await ui.find({ type: 'Text', text: /^── sh $/ }))?.text).toBe('── sh ')
+  expect((await ui.find({ type: 'Text', text: /engine/ }))?.text).toBe('engine')
+  await ui.unmount()
+})
+
 test('a code block that is still streaming gets no button', async ($, on) => {
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)

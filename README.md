@@ -7,13 +7,17 @@ selecting it by hand or typing `/copy`.
 ```
   Here is the command you asked for.
 
+  ── sh ─────────────────────────────────────────────────────────────
   ls -la
-                                                        ⧉ Copy code
+  ─────────────────────────────────────────────────────── ⧉ Copy code
                                                              ⧉ Copy
 ```
 
 - **Reply button** copies that reply block as its original markdown.
 - **Code button** copies only the code inside the block.
+- A line above and below each code block shows where the code starts and
+  ends. Nothing is drawn beside the code, so selecting it by hand still picks
+  up the code alone.
 - The button you pressed turns into `✓ Copied` for two seconds, so every
   press, including a repeated one, visibly confirms the copy.
 
