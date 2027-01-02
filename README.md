@@ -4,14 +4,7 @@ A Claude Code mod that adds a copy-to-clipboard button under every assistant
 reply and every code block, so you can grab text with one click instead of
 selecting it by hand or typing `/copy`.
 
-```
-  Here is the command you asked for.
-
-  ── sh ─────────────────────────────────────────────────────────────
-  ls -la
-  ─────────────────────────────────────────────────────── ⧉ Copy code
-                                                             ⧉ Copy
-```
+![A reply with a bash code block: a line above and below the code, a "Copy code" button at the end of the lower line, and a "Copy" button under the reply](assets/screenshot.png)
 
 - **Reply button** copies that reply block as its original markdown.
 - **Code button** copies only the code inside the block.
